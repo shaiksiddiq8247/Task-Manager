@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Daily Productivity</p>
+        <h1>Task Manager</h1>
+        <p>Organize your tasks, set priorities, and complete your day with confidence.</p>
+      </div>
+      <div class="stats-panel">
+        <div class="stat-card">
+          <span id="totalCount">0</span>
+          <p>Total Tasks</p>
+        </div>
+        <div class="stat-card">
+          <span id="pendingCount">0</span>
+          <p>Pending</p>
+        </div>
+        <div class="stat-card">
+          <span id="completedCount">0</span>
+          <p>Completed</p>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="task-form-section">
+        <form id="taskForm" class="task-form">
+          <div class="form-row">
+            <label for="taskTitle">Task</label>
+            <input id="taskTitle" name="title" type="text" placeholder="Enter task title" required />
+          </div>
+          <div class="form-row">
+            <label for="taskDetails">Details</label>
+            <textarea id="taskDetails" name="details" rows="3" placeholder="Add notes or subtasks"></textarea>
+          </div>
+          <div class="form-grid">
+            <div class="form-row">
+              <label for="taskDate">Due Date</label>
+              <input id="taskDate" name="dueDate" type="date" />
+            </div>
+            <div class="form-row">
+              <label for="taskPriority">Priority</label>
+              <select id="taskPriority" name="priority">
+                <option value="Normal">Normal</option>
+                <option value="High">High</option>
+                <option value="Low">Low</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn-submit" type="submit">Add Task</button>
+        </form>
+      </section>
+
+      <section class="task-toolbar">
+        <div>
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="pending">Pending</button>
+          <button class="filter-btn" data-filter="completed">Completed</button>
+        </div>
+        <input id="searchInput" type="search" placeholder="Search tasks..." aria-label="Search tasks" />
+      </section>
+
+      <section class="task-list-section">
+        <div id="taskList" class="task-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
